@@ -1,0 +1,19 @@
+server:
+  listen: 8080
+  worker: 4
+
+  upstreams:
+    - id: backend1
+      url: https://dummyjson.com/todos
+
+    - id: backend2
+      url: https://dummyjson.com/todos/random
+
+  rules:
+    - path: /app1
+      upstreams:
+        - backend1
+
+    - path: /app2
+      upstreams:
+        - backend2
